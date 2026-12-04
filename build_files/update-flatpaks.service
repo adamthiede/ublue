@@ -5,7 +5,7 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/flatpak update --assumeyes --noninteractive --system
+ExecStart=/bin/sh -c "sleep 30 && /usr/bin/flatpak update --assumeyes --noninteractive --system && /usr/bin/flatpak remove --unused --assumeyes --noninteractive --system"
 
 [Install]
 WantedBy=multi-user.target
