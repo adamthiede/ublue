@@ -14,6 +14,9 @@ echo -e "[Daemon]\nAutomaticUpdatePolicy=stage" > /etc/rpm-ostreed.conf
 systemctl enable tailscaled.service
 systemctl enable rpm-ostreed-automatic.timer
 
+# install brave policies; flatpak can see /etc
+mkdir -p /etc/brave/policies/managed/
+cp /ctx/brave-policy.json /etc/brave/policies/managed/policy.json
 # install firefox policies
 mkdir -p /etc/firefox/policies/
 cp /ctx/firefox-policies.json /etc/firefox/policies/policies.json
