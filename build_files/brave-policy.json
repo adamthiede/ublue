@@ -8,9 +8,10 @@
   "BraveRewardsDisabled": true,
   "BraveStatsPingEnabled": false,
   "BraveVPNDisabled": 1,
-  "BraveWalletDisabled": true, 
+  "BraveWalletDisabled": true,
   "BraveWebDiscoveryEnabled": false,
   "ChromeSuggestionsSettings": 1,
+  "DefaultNotificationsSetting": 2,
   "NewTabPageLocation": "about:blank",
   "SearchSuggestEnabled": false,
   "ShowFullUrlsInAddressBar": true
