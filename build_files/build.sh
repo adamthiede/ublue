@@ -14,15 +14,17 @@ echo -e "[Daemon]\nAutomaticUpdatePolicy=stage" > /etc/rpm-ostreed.conf
 systemctl enable tailscaled.service
 systemctl enable rpm-ostreed-automatic.timer
 
-# install brave policies; flatpak can see /etc
+# test and install browser policies.
+# brave flatpak can see /etc, but firefox needs extra service to copy to /var from /etc
+jq . /ctx/brave-policy.json
+jq . /ctx/firefox-policies.json
 mkdir -p /etc/brave/policies/managed/
 cp /ctx/brave-policy.json /etc/brave/policies/managed/policy.json
-# install firefox policies
 mkdir -p /etc/firefox/policies/
 cp /ctx/firefox-policies.json /etc/firefox/policies/policies.json
 
 # add personal gschema override
-cp /ctx/customimage.gschema.override /usr/share/glib-2.0/schemas/
+cp /ctx/99customimage.gschema.override /usr/share/glib-2.0/schemas/
 glib-compile-schemas /usr/share/glib-2.0/schemas/
 
 # install custom systemd services
