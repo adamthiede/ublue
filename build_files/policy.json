@@ -4,6 +4,9 @@
   ],
   "transports": {
     "docker": {
+      "docker.io": [ { "type": "insecureAcceptAnything" } ],
+      "quay.io": [ { "type": "insecureAcceptAnything" } ],
+      "ghcr.io": [ { "type": "insecureAcceptAnything" } ],
       "ghcr.io/adamthiede/ublue": [
         {
           "type": "sigstoreSigned",
