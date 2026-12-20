@@ -8,6 +8,7 @@ scroll-method='on-button-down'
 clock-format='24h'
 color-scheme='prefer-dark'
 cursor-blink=false
+overlay-scrolling=false
 
 [org.gnome.desktop.wm.keybindings]
 move-to-workspace-1=['<Shift><Super>1']
