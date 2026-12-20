@@ -21,6 +21,9 @@ cp /ctx/brave-policy.json /etc/brave/policies/managed/policy.json
 mkdir -p /etc/firefox/policies/
 cp /ctx/firefox-policies.json /etc/firefox/policies/policies.json
 
+# add personal gschema override
+cp /ctx/customimage.gschema.override /usr/share/glib-2.0/schemas/
+
 # install custom systemd services
 cp /ctx/*.service /usr/lib/systemd/system/
 cp /ctx/*.timer /usr/lib/systemd/system/
