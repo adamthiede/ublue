@@ -7,6 +7,7 @@
       "docker.io": [ { "type": "insecureAcceptAnything" } ],
       "quay.io": [ { "type": "insecureAcceptAnything" } ],
       "ghcr.io": [ { "type": "insecureAcceptAnything" } ],
+      "registry.fedoraproject.org": [ { "type": "insecureAcceptAnything" } ],
       "ghcr.io/adamthiede/ublue": [
         {
           "type": "sigstoreSigned",
