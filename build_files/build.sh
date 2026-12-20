@@ -23,6 +23,7 @@ cp /ctx/firefox-policies.json /etc/firefox/policies/policies.json
 
 # add personal gschema override
 cp /ctx/customimage.gschema.override /usr/share/glib-2.0/schemas/
+glib-compile-schemas /usr/share/glib-2.0/schemas/
 
 # install custom systemd services
 cp /ctx/*.service /usr/lib/systemd/system/
