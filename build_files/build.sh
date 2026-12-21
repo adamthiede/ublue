@@ -7,7 +7,7 @@ set -ouex pipefail
 # remove firefox - use from flathub
 COMMON_PKGS="tailscale gvfs-nfs syncthing fedora-repos-ostree"
 SILVERBLUE_PKGS="gnome-tweaks"
-SWAY_PKGS="j4-dmenu-desktop neovim rbw vim-default-editor"
+SWAY_PKGS="j4-dmenu-desktop neovim rbw vim-default-editor wlsunset kanshi"
 
 dnf5 install -y $COMMON_PKGS --allowerasing
 if rpm -q gnome-shell && [ -n "$SILVERBLUE_PKGS" ]; then
