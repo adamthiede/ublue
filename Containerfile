@@ -1,8 +1,10 @@
+ARG BASE_IMAGE=quay.io/fedora/fedora-silverblue:latest
+
 # Allow build scripts to be referenced without being copied into the final image
 FROM scratch AS ctx
 COPY build_files /
 
-# Base Image
+# Base Image (override with --build-arg BASE_IMAGE=<image>)
 #FROM ghcr.io/ublue-os/bazzite:stable
 
 ## Other possible base images include:
@@ -13,7 +15,7 @@ COPY build_files /
 # Universal Blue Images: https://github.com/orgs/ublue-os/packages
 # Fedora base image: quay.io/fedora/fedora-bootc:41
 # CentOS base images: quay.io/centos-bootc/centos-bootc:stream10
-FROM quay.io/fedora/fedora-silverblue:latest
+FROM ${BASE_IMAGE}
 
 COPY ./cosign.pub /etc/pki/containers/adamthiede-ublue.pub
 ### [IM]MUTABLE /opt
