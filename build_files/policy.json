@@ -5,9 +5,10 @@
   "transports": {
     "docker": {
       "docker.io": [ { "type": "insecureAcceptAnything" } ],
-      "quay.io": [ { "type": "insecureAcceptAnything" } ],
       "ghcr.io": [ { "type": "insecureAcceptAnything" } ],
+      "quay.io": [ { "type": "insecureAcceptAnything" } ],
       "registry.fedoraproject.org": [ { "type": "insecureAcceptAnything" } ],
+      "registry.gitlab.com": [ { "type": "insecureAcceptAnything" } ],
       "ghcr.io/adamthiede/ublue": [
         {
           "type": "sigstoreSigned",
