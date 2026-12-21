@@ -5,8 +5,21 @@ set -ouex pipefail
 # add necessary system packages
 # add fedora-repos-ostree to enable rebasing back to silverblue
 # remove firefox - use from flathub
-dnf5 install -y fedora-repos-ostree tailscale gvfs-nfs syncthing vim-default-editor --allowerasing
-dnf5 remove -y firefox
+COMMON_PKGS="tailscale gvfs-nfs syncthing fedora-repos-ostree"
+SILVERBLUE_PKGS="gnome-tweaks"
+SWAY_PKGS="j4-dmenu-desktop neovim rbw vim-default-editor wlsunset kanshi"
+
+dnf5 install -y $COMMON_PKGS --allowerasing
+if rpm -q gnome-shell && [ -n "$SILVERBLUE_PKGS" ]; then
+  dnf5 install -y $SILVERBLUE_PKGS --allowerasing
+fi
+if rpm -q sway && [ -n "$SWAY_PKGS" ]; then
+  dnf5 install -y $SWAY_PKGS --allowerasing
+fi
+
+if rpm -q firefox; then
+  dnf5 remove -y firefox
+fi
 dnf5 clean all
 
 # enable tailscale and auto updates
