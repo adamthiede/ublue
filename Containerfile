@@ -17,7 +17,6 @@ COPY build_files /
 # CentOS base images: quay.io/centos-bootc/centos-bootc:stream10
 FROM ${BASE_IMAGE}
 
-COPY ./cosign.pub /etc/pki/containers/adamthiede-ublue.pub
 ### [IM]MUTABLE /opt
 ## Some bootable images, like Fedora, have /opt symlinked to /var/opt, in order to
 ## make it mutable/writable for users. However, some packages write files to this directory,
