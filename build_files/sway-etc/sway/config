@@ -28,8 +28,8 @@ set $right l
 set $term foot
 set $term2 alacritty
 
-set $menu PATH=$HOME/.local/bin:$PATH $HOME/.local/bin/_bemenu.sh run
-set $menu2 j4-dmenu-desktop --dmenu='$HOME/.local/bin/_bemenu.sh' | xargs swaymsg exec --
+set $menu PATH=$HOME/.local/bin:$PATH _bemenu.sh run
+set $menu2 j4-dmenu-desktop --dmenu='_bemenu.sh' | xargs swaymsg exec --
 
 set $lock swaylock
 #exec swayidle -w
@@ -222,12 +222,12 @@ bindsym XF86AudioMute exec volume-helper -m
 bindsym XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
 
 #program bindings
-bindsym $mod+Shift+t exec ~/.local/bin/themeswitch.sh
-bindsym $mod+t exec ~/.local/bin/_swaytptoggle.sh
-bindsym XF86TouchpadToggle exec ~/.local/bin/_swaytptoggle.sh
+bindsym $mod+Shift+t exec themeswitch.sh
+bindsym $mod+t exec _swaytptoggle.sh
+bindsym XF86TouchpadToggle exec _swaytptoggle.sh
 bindsym XF86Launch1 exec $lock
 bindsym XF86LaunchA exec doas chvt 3
-bindsym XF86WLAN exec ~/.local/bin/wifitoggle.sh notify
+bindsym XF86WLAN exec wifitoggle.sh notify
 bindsym $mod+Shift+s exec flatpak run org.signal.Signal
 #bindsym $mod+Shift+i exec alacritty --class inhibitor -e bash -c 'echo inhibiting idle;read'
 bindsym $mod+Shift+i exec foot -a inhibitor sh -c 'echo inhibiting idle;read'
@@ -235,7 +235,6 @@ bindsym $mod+Shift+i exec foot -a inhibitor sh -c 'echo inhibiting idle;read'
 #bindsym $mod+Shift+w exec qutebrowser --qt-arg style adwaita-dark
 bindsym $mod+Shift+w exec swaymsg 'workspace 3, exec MOZ_ENABLE_WAYLAND=1 firefox'
 bindsym $mod+Shift+m exec swaymsg 'workspace 2, exec MOZ_ENABLE_WAYLAND=1 thunderbird'
-#bindsym $mod+Shift+o exec ~/.local/bin/obsidian
 bindsym XF86ScreenSaver exec $lock
 bindsym --release XF86Suspend exec $lock && systemctl suspend
 bindsym --release $mod+z exec $lock

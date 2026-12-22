@@ -7,7 +7,7 @@ set -ouex pipefail
 # remove firefox - use from flathub
 COMMON_PKGS="tailscale gvfs-nfs syncthing fedora-repos-ostree"
 SILVERBLUE_PKGS="gnome-tweaks"
-SWAY_PKGS="j4-dmenu-desktop bemenu rbw vim-default-editor wlsunset kanshi"
+SWAY_PKGS="j4-dmenu-desktop bemenu rbw vim-default-editor wlsunset kanshi mpv ffmpeg yt-dlp"
 
 dnf5 install -y $COMMON_PKGS --allowerasing
 if rpm -q gnome-shell && [ -n "$SILVERBLUE_PKGS" ]; then
@@ -17,6 +17,7 @@ if rpm -q sway && [ -n "$SWAY_PKGS" ]; then
   dnf5 install -y $SWAY_PKGS --allowerasing
   sed -e 's/default.jxl/default-dark.jxl/' -i /usr/share/sddm/themes/03-sway-fedora/theme.conf
   cp -r /ctx/sway-etc/* /etc/
+  cp -r /ctx/bin/* /usr/local/bin/
 fi
 
 if rpm -q firefox; then

@@ -1,0 +1,2 @@
+#!/usr/bin/env sh
+pinentry-bemenu -x indicator --tf \#ffffff --hb \#555555 --hf \#ffffff $@

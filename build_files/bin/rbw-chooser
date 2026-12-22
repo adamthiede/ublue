@@ -1,0 +1,20 @@
+#!/bin/ash
+set -e
+CLIP_CMD='wl-copy'
+if [[ -z $WAYLAND_DISPLAY ]];then
+    CLIP_CMD='xclip'
+fi
+CHOICE="$1"
+if [[ "$1" == "" ]];then
+    CHOICE=$(echo -e 'username\npassword\ncode' | _bemenu.sh )
+fi
+if [[ "$CHOICE" == "code" ]];then
+	code=$(rbw-menu ${CHOICE})
+	echo $code | $CLIP_CMD
+	notify-send -t 10000 -a "totp" $code
+else
+	rbw-menu ${CHOICE} | $CLIP_CMD
+fi
+
+sleep 60 && echo "" | $CLIP_CMD
+
