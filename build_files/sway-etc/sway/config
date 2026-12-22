@@ -190,7 +190,7 @@ mode $mode_system {
 bindsym $mod+Shift+e mode $mode_system
 
 #AUTOSTART
-exec xrdb ~/.Xresources
+exec /usr/libexec/lxqt-policykit-agent
 exec dbus-update-activation-environment --all
 exec autotiling
 exec dunst
