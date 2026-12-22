@@ -64,6 +64,11 @@ input '1160:4639:DELL08B8:00_0488:121F_Mouse' {
 	accel_profile adaptive
 	scroll_method on_button_down
 }
+input '1160:4639:DELL09C0:00_0488:121F_Mouse' {
+	pointer_accel 1
+	accel_profile adaptive
+	scroll_method on_button_down
+}
 input '2:10:TPPS/2_IBM_TrackPoint' {
 	pointer_accel 0.5
 	accel_profile adaptive
@@ -256,4 +261,5 @@ bindgesture swipe:4:up floating enable
 bindgesture swipe:4:down floating disable
 
 # include other config files
+include /etc/sway/config.d/*.conf
 include /etc/sway/include/*.conf
