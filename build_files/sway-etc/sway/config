@@ -35,8 +35,7 @@ set $lock swaylock
 #exec swayidle -w
 
 seat * hide_cursor when-typing enable
-seat * xcursor_theme Chicago95_Standard_Cursors_Black
-#seat * xcursor_theme Adwaita
+seat * xcursor_theme Adwaita
 
 input type:touchpad {
 	dwt enabled
