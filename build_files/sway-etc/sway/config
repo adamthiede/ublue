@@ -210,15 +210,26 @@ bindsym $mod+Shift+c reload
 bindsym XF86Battery exec bats n
 bindsym XF86MonBrightnessDown exec _brightness.sh d
 bindsym XF86MonBrightnessUp exec _brightness.sh u
-#lid bindings
-#bindswitch --reload lid:on output LVDS-1 disable
-#bindswitch --reload lid:off output LVDS-1 enable
 
 bindsym XF86Reload exec jackswitch -oneshot
-bindsym XF86AudioRaiseVolume exec volume-helper -i 5
-bindsym XF86AudioLowerVolume exec volume-helper -d 5
-bindsym XF86AudioMute exec volume-helper -m
-bindsym XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
+
+# Audio/media
+bindsym {
+	XF86AudioRaiseVolume exec volume-helper -i 5
+	XF86AudioLowerVolume exec volume-helper -d 5
+	XF86AudioMute exec volume-helper -m
+	XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
+	XF86AudioForward exec playerctl position +10
+	XF86AudioNext exec playerctl next || mpc prev
+	XF86AudioPause exec playerctl play-pause || mpc toggle
+	XF86AudioPrev exec playerctl previous || mpc next
+	XF86AudioRewind exec playerctl position -10
+}
+
+bindsym --locked {
+	XF86AudioPlay exec playerctl play-pause || mpc toggle
+	XF86AudioStop exec playerctl stop
+}
 
 #program bindings
 bindsym $mod+Shift+t exec themeswitch.sh
