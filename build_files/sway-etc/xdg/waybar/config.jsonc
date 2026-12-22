@@ -4,8 +4,8 @@
     //"height": 18, // Waybar height (to be removed for auto height)
     // "width": 1280, // Waybar width
     "spacing": 4,
-    "modules-left": ["sway/workspaces", "sway/mode", "sway/scratchpad", "custom/kver"],
-    "modules-center": ["sway/window"],
+    "modules-left": ["sway/workspaces", "sway/mode", "sway/scratchpad"],
+    "modules-center": [],
     "modules-right": ["tray", "power-profiles-daemon", "idle_inhibitor", "pulseaudio", "network", "battery#bat0", "clock"],
     "sway/workspaces": {
 	"persistent-workspaces": {
