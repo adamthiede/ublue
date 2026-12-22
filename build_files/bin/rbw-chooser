@@ -1,4 +1,4 @@
-#!/bin/ash
+#!/usr/bin/env sh
 set -e
 CLIP_CMD='wl-copy'
 if [[ -z $WAYLAND_DISPLAY ]];then
