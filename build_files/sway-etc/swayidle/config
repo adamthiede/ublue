@@ -1,5 +1,5 @@
 timeout 120 'swaymsg "output * power off"'
-after-resume 'swaymsg "output * power on"'
 timeout 300 'swaylock'
 timeout 600 'systemctl suspend'
 before-sleep 'swaylock && playerctl pause'
+after-resume 'swaymsg "output * power on"'
