@@ -16,6 +16,7 @@ fi
 if rpm -q sway && [ -n "$SWAY_PKGS" ]; then
   dnf5 install -y $SWAY_PKGS --allowerasing
   sed -e 's/default.jxl/default-dark.jxl/' -i /usr/share/sddm/themes/03-sway-fedora/theme.conf
+  cp -r sway-etc/* /etc/
 fi
 
 if rpm -q firefox; then
@@ -37,9 +38,9 @@ cp /ctx/brave-policy.json /etc/brave/policies/managed/policy.json
 mkdir -p /etc/firefox/policies/
 cp /ctx/firefox-policies.json /etc/firefox/policies/policies.json
 
-# add personal gschema override
-cp /ctx/99_customimage.gschema.override /usr/share/glib-2.0/schemas/
-glib-compile-schemas /usr/share/glib-2.0/schemas/
+# add personal gschema override, disabled for now
+#cp /ctx/99_customimage.gschema.override /usr/share/glib-2.0/schemas/
+#glib-compile-schemas /usr/share/glib-2.0/schemas/
 
 # install custom systemd services
 cp /ctx/*.service /usr/lib/systemd/system/

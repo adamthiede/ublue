@@ -1,0 +1,266 @@
+# Mod4=super/win, Mod1=Alt.
+set $mod Mod4
+default_border pixel 1
+smart_borders no_gaps
+default_floating_border normal
+
+font pango:Monospace 9
+# border, background, text, indicator, child (window) border
+client.focused          #999999 #202020 #FFFFFF #FFFFFF   #999999
+client.focused_inactive #333333 #404040 #AAAAAA #484E50   #5F676A
+output * bg '#000000' solid_color
+#output * max_render_time 2
+bar {
+	#status_command i3status-rs
+	swaybar_command waybar
+	output *
+	font pango:Sans 9
+	colors {
+		focused_workspace #999999 #202020 #FFFFFF
+	}
+}
+
+set $left h
+set $down j
+set $up k
+set $right l
+
+set $term foot
+set $term2 alacritty
+
+set $menu PATH=$HOME/.local/bin:$PATH $HOME/.local/bin/_bemenu.sh run
+set $menu2 j4-dmenu-desktop --dmenu='$HOME/.local/bin/_bemenu.sh' | xargs swaymsg exec --
+
+set $lock swaylock
+#exec swayidle -w
+
+seat * hide_cursor when-typing enable
+seat * xcursor_theme Chicago95_Standard_Cursors_Black
+#seat * xcursor_theme Adwaita
+
+input type:touchpad {
+	dwt enabled
+	tap enabled
+	natural_scroll enabled
+	#events disabled
+}
+input type:mouse {
+	pointer_accel 0
+	accel_profile adaptive
+}
+input type:keyboard {
+	repeat_rate 50
+	repeat_delay 500
+	xkb_options caps:super,shift:both_capslock,compose:ralt
+	xkb_layout "us"
+	xkb_variant "altgr-intl"
+	#xkb_options caps:escape_shifted_capslock
+}
+input type:touch {
+	# for the one touchscreen chromebook I have
+	map_to_output eDP-1
+}
+input '1160:4639:DELL08B8:00_0488:121F_Mouse' {
+	pointer_accel 1
+	accel_profile adaptive
+	scroll_method on_button_down
+}
+input '2:10:TPPS/2_IBM_TrackPoint' {
+	pointer_accel 0.5
+	accel_profile adaptive
+}
+input '9610:73:SINO_WEALTH_Gaming_KB' {
+	xkb_options caps:super,shift:both_capslock
+	#xkb_file ".config/xkb/keymap/60pct"
+	repeat_rate 50
+	repeat_delay 500
+}
+input '9639:64112:Compx_2.4G_Wireless_Receiver' {
+	xkb_options caps:super,shift:both_capslock
+	#xkb_file ".config/xkb/keymap/60pct"
+	repeat_rate 50
+	repeat_delay 500
+}
+
+floating_modifier $mod normal
+
+## movements, mostly default
+# Move your focus around
+bindsym $mod+$left focus left
+bindsym $mod+$down focus down
+bindsym $mod+$up focus up
+bindsym $mod+$right focus right
+# or use $mod+[up|down|left|right]
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# _move_ the focused window with the same, but add Shift
+bindsym $mod+Shift+$left move left
+bindsym $mod+Shift+$down move down
+bindsym $mod+Shift+$up move up
+bindsym $mod+Shift+$right move right
+# ditto, with arrow keys
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# switch to workspace
+bindsym $mod+1 workspace 1
+bindsym $mod+2 workspace 2
+bindsym $mod+3 workspace 3
+bindsym $mod+4 workspace 4
+bindsym $mod+5 workspace 5
+bindsym $mod+6 workspace 6
+bindsym $mod+7 workspace 7
+bindsym $mod+8 workspace 8
+bindsym $mod+9 workspace 9
+bindsym $mod+0 workspace 10
+# move focused container to workspace
+bindsym $mod+Shift+1 move container to workspace 1
+bindsym $mod+Shift+2 move container to workspace 2
+bindsym $mod+Shift+3 move container to workspace 3
+bindsym $mod+Shift+4 move container to workspace 4
+bindsym $mod+Shift+5 move container to workspace 5
+bindsym $mod+Shift+6 move container to workspace 6
+bindsym $mod+Shift+7 move container to workspace 7
+bindsym $mod+Shift+8 move container to workspace 8
+bindsym $mod+Shift+9 move container to workspace 9
+bindsym $mod+Shift+0 move container to workspace 10
+
+# You can "split" the current object of your focus with
+# $mod+b or $mod+v, for horizontal and vertical splits
+bindsym $mod+b splith
+bindsym $mod+v splitv
+
+# Switch the current container between different layout styles
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+
+bindsym $mod+f fullscreen
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+# move focus to the parent container
+bindsym $mod+a focus parent
+
+# Move the currently focused window to the scratchpad
+bindsym $mod+Shift+minus move scratchpad
+# Show the next scratchpad window or hide the focused scratchpad window.
+# If there are multiple scratchpad windows, this command cycles through them.
+bindsym $mod+minus scratchpad show
+bindsym $mod+equal sticky toggle
+
+mode "resize" {
+    # left will shrink the containers width
+    # right will grow the containers width
+    # up will shrink the containers height
+    # down will grow the containers height
+    bindsym $left resize shrink width
+    bindsym $down resize shrink height
+    bindsym $up resize grow height
+    bindsym $right resize grow width
+
+    # ditto, with arrow keys
+    bindsym Left resize shrink width 5
+    bindsym Down resize grow height 5
+    bindsym Up resize shrink height 5
+    bindsym Right resize grow width 5
+
+    # return to default mode
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+
+bindsym $mod+r mode "resize"
+
+# System mode menu
+set $mode_system "Quit? (l)ock (e)xit (R)eboot (s)uspend (S)hutdown"
+mode $mode_system {
+	bindsym l exec $lock; mode "default"
+	bindsym e exec swaymsg exit; mode "default"
+	bindsym Shift+r exec systemctl reboot; mode "default"
+	bindsym s exec $lock && systemctl suspend; mode "default"
+	bindsym Shift+s exec systemctl poweroff; mode "default"
+	# back to normal: Enter or Escape
+	bindsym Return mode "default"
+	bindsym Escape mode "default"
+}
+bindsym $mod+Shift+e mode $mode_system
+
+#AUTOSTART
+exec xrdb ~/.Xresources
+exec dbus-update-activation-environment --all
+exec openrc --user gui
+#exec /usr/libexec/pipewire-launcher
+exec /usr/lib/xfce4/xfce-polkit
+#exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+#exec /usr/libexec/xdg-desktop-portal
+exec autotiling
+exec dunst
+
+#BINDINGS
+bindsym $mod+Return exec $term
+bindsym $mod+Shift+Return exec $term2
+bindsym $mod+d exec $menu
+bindsym $mod+Shift+d exec $menu2
+bindsym $mod+Shift+q kill
+bindsym $mod+Shift+c reload
+bindsym XF86Battery exec bats n
+bindsym XF86MonBrightnessDown exec _brightness.sh d
+bindsym XF86MonBrightnessUp exec _brightness.sh u
+#lid bindings
+#bindswitch --reload lid:on output LVDS-1 disable
+#bindswitch --reload lid:off output LVDS-1 enable
+
+bindsym XF86Reload exec jackswitch -oneshot
+bindsym XF86AudioRaiseVolume exec volume-helper -i 5
+bindsym XF86AudioLowerVolume exec volume-helper -d 5
+bindsym XF86AudioMute exec volume-helper -m
+bindsym XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
+
+#program bindings
+bindsym $mod+Shift+t exec ~/.local/bin/themeswitch.sh
+bindsym $mod+t exec ~/.local/bin/_swaytptoggle.sh
+bindsym XF86TouchpadToggle exec ~/.local/bin/_swaytptoggle.sh
+bindsym XF86Launch1 exec $lock
+bindsym XF86LaunchA exec doas chvt 3
+bindsym XF86WLAN exec ~/.local/bin/wifitoggle.sh notify
+bindsym $mod+Shift+s exec flatpak run org.signal.Signal
+#bindsym $mod+Shift+i exec alacritty --class inhibitor -e bash -c 'echo inhibiting idle;read'
+bindsym $mod+Shift+i exec foot -a inhibitor sh -c 'echo inhibiting idle;read'
+# BROWSERS
+#bindsym $mod+Shift+w exec qutebrowser --qt-arg style adwaita-dark
+bindsym $mod+Shift+w exec swaymsg 'workspace 3, exec MOZ_ENABLE_WAYLAND=1 firefox'
+bindsym $mod+Shift+m exec swaymsg 'workspace 2, exec MOZ_ENABLE_WAYLAND=1 thunderbird'
+#bindsym $mod+Shift+o exec ~/.local/bin/obsidian
+bindsym XF86ScreenSaver exec $lock
+bindsym --release XF86Suspend exec $lock && systemctl suspend
+bindsym --release $mod+z exec $lock
+bindsym --release 0xe4 exec $lock
+bindsym --release $mod+Shift+z exec $lock && systemctl suspend
+bindsym $mod+Shift+n exec foot -a termfloat nmtui
+bindsym $mod+n exec swaync-client -t
+bindsym $mod+Shift+f exec thunar
+bindsym $mod+Shift+b exec bats n
+bindsym Print exec grimshot copy area
+bindsym Shift+Print exec grimshot save area ~/Pictures/Screenshots/Screenshot_$(date +%Y-%m-%d_%H-%M-%S).png
+bindsym $mod+g exec grimshot copy area
+bindsym $mod+Shift+g exec grimshot save area ~/Pictures/Screenshots/Screenshot_$(date +%Y-%m-%d_%H-%M-%S).png
+bindsym $mod+p exec rbw-chooser password
+bindsym $mod+shift+p exec rbw-chooser
+
+#touchpad gestures, sway >= 1.8
+bindgesture swipe:3:right workspace prev
+bindgesture swipe:3:left workspace next
+bindgesture swipe:4:right workspace prev
+bindgesture swipe:4:left workspace next
+bindgesture swipe:3:up fullscreen enable
+bindgesture swipe:3:down fullscreen disable
+bindgesture swipe:4:up floating enable
+bindgesture swipe:4:down floating disable
+
+# include other config files
+include /etc/sway/include/*.conf

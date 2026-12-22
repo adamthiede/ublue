@@ -1,0 +1,11 @@
+daemonize
+ignore-empty-password
+show-failed-attempts
+indicator-caps-lock
+indicator-idle-visible
+color=000000
+ring-color=008888
+bs-hl-color=888888
+key-hl-color=FFFFFF
+ring-clear-color=002b36
+inside-clear-color=008888
