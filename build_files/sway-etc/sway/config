@@ -32,7 +32,7 @@ set $menu PATH=$HOME/.local/bin:$PATH _bemenu.sh run
 set $menu2 j4-dmenu-desktop --dmenu='_bemenu.sh' | xargs swaymsg exec --
 
 set $lock swaylock
-#exec swayidle -w
+exec swayidle -w
 
 seat * hide_cursor when-typing enable
 seat * xcursor_theme Adwaita
@@ -192,11 +192,6 @@ bindsym $mod+Shift+e mode $mode_system
 #AUTOSTART
 exec xrdb ~/.Xresources
 exec dbus-update-activation-environment --all
-exec openrc --user gui
-#exec /usr/libexec/pipewire-launcher
-exec /usr/lib/xfce4/xfce-polkit
-#exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
-#exec /usr/libexec/xdg-desktop-portal
 exec autotiling
 exec dunst
 
