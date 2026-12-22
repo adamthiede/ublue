@@ -15,7 +15,9 @@ if rpm -q sway && [ -n "$SWAY_PKGS" ]; then
   sed -e 's/default.jxl/default-dark.jxl/' -i /usr/share/sddm/themes/03-sway-fedora/theme.conf
   cp -r /ctx/sway-etc/* /etc/
   cp -r /ctx/bin/* /usr/bin/
-  dnf5 install -y $COMMON_PKGS $SWAY_PKGS --allowerasing
+  dnf5 install -y https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+  dnf5 swap -y ffmpeg-free ffmpeg --allowerasing
+  dnf5 install -y intel-media-driver $COMMON_PKGS $SWAY_PKGS --allowerasing
 fi
 
 # remove firefox; flatpak preferred
