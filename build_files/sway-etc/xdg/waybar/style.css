@@ -1,6 +1,6 @@
 * {
     /* `otf-font-awesome` is required to be installed for icons */
-    font-family: Noto Sans, Terminus,  sans-serif;
+    font-family: Noto Sans, sans-serif;
     font-size: 11px;
     min-height: 0;
 }

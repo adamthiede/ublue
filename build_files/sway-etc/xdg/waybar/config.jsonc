@@ -6,8 +6,7 @@
     "spacing": 4,
     "modules-left": ["sway/workspaces", "sway/mode", "sway/scratchpad", "custom/kver"],
     "modules-center": ["sway/window"],
-    "modules-right": ["tray", "power-profiles-daemon", "idle_inhibitor", "pulseaudio", ""network", "battery#sbs-12-000b", "battery#sbs-6-000b", "battery#bat1", "battery#bat0","clock"],
-
+    "modules-right": ["tray", "power-profiles-daemon", "idle_inhibitor", "pulseaudio", "network", "battery#bat0", "clock"],
     "sway/workspaces": {
 	"persistent-workspaces": {
 	    "1": [],
@@ -18,17 +17,7 @@
 	    "6": [],
 	    "7": [],
 	    "8": [],
-	    "9": [],
-	}
-    },
-
-    "keyboard-state": {
-	"numlock": true,
-	"capslock": true,
-	"format": "{name} {icon}",
-	"format-icons": {
-	    "locked": "",
-	    "unlocked": ""
+	    "9": []
 	}
     },
     "sway/mode": {
@@ -46,7 +35,7 @@
 	"format": "{icon}",
 	"icon-theme": "Papirus",
 	"icon-size": 22,
-	"on-click": "minimize-raise",
+	"on-click": "minimize-raise"
     },
     "sway/scratchpad": {
 	"format": "{icon}",
@@ -54,31 +43,6 @@
 	"format-icons": ["", "sp"],
 	"tooltip": true,
 	"tooltip-format": "{app}: {title}"
-    },
-    "mpd": {
-	"on-click": "foot -a ncmpcpp-term ncmpcpp -s media_library",
-	"on-click-right": "mpc toggle",
-	"format": "🎶 {stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}%",
-	"format-disconnected": "🎶 Disconnected",
-	"format-stopped": "🎶 {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped",
-	"unknown-tag": "N/A",
-	"interval": 2,
-	"random-icons": {
-	    "off": "<span color=\"#888888\">🔀</span> ",
-	    "on": "🔀 "
-	},
-	"repeat-icons": {
-	    "on": "🔁 "
-	},
-	"single-icons": {
-	    "on": "🔁 1 "
-	},
-	"state-icons": {
-	    "paused": "⏸️",
-	    "playing": "▶️"
-	},
-	"tooltip-format": "MPD (connected)",
-	"tooltip-format-disconnected": "MPD (disconnected)"
     },
     "idle_inhibitor": {
 	"format": "{icon}",
@@ -100,28 +64,6 @@
 	    "mode-mon-col": 3
 	}
     },
-    "cpu": {
-	"on-click": "foot htop",
-	"format": "📊 {usage}%",
-	"tooltip": false
-    },
-    "memory": {
-	"on-click": "foot htop",
-	"format": "🗄️ {}%"
-    },
-    "temperature": {
-	"on-click": "~/.local/bin/power-toggle.sh notify",
-	"thermal-zone": 8,
-	// "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
-	"critical-threshold": 80,
-	"format": "{icon} {temperatureC}°C",
-	"format-icons": "🌡️"
-    },
-    "backlight": {
-	// "device": "acpi_video1",
-	"format": "{icon} {percent}%",
-	"format-icons": "🔆"
-    },
     "battery#bat0": {
 	"tooltip-format": "{capacity}%",
 	"states": {
@@ -130,42 +72,6 @@
 	    "critical": 15
 	},
 	"bat": "BAT0",
-	"format": "{capacity}%",
-	"format-charging": "+{capacity}%",
-	"format-plugged": "={capacity}%"
-    },
-    "battery#bat1": {
-	"tooltip-format": "{capacity}%",
-	"states": {
-	    "good": 95,
-	    "warning": 30,
-	    "critical": 15
-	},
-	"bat": "BAT1",
-	"format": "{capacity}%",
-	"format-charging": "+{capacity}%",
-	"format-plugged": "={capacity}%"
-    },
-    "battery#sbs-6-000b": {
-	"tooltip-format": "{capacity}%",
-	"states": {
-	    "good": 95,
-	    "warning": 30,
-	    "critical": 15
-	},
-	"bat": "sbs-6-000b",
-	"format": "{capacity}%",
-	"format-charging": "+{capacity}%",
-	"format-plugged": "={capacity}%"
-    },
-    "battery#sbs-12-000b": {
-	"tooltip-format": "{capacity}%",
-	"states": {
-	    "good": 95,
-	    "warning": 30,
-	    "critical": 15
-	},
-	"bat": "sbs-12-000b",
 	"format": "{capacity}%",
 	"format-charging": "+{capacity}%",
 	"format-plugged": "={capacity}%"
@@ -196,56 +102,5 @@
 	    "balanced": "Pwr",
 	    "power-saver": "pwr"
 	}
-    },
-    "bluetooth": {
-	"format": "B {status}",
-	"format-disabled": "",
-	"format-connected": "B {num_connections}c",
-	"tooltip-format": "{controller_alias}\t{controller_address}",
-	"tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
-	"tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-	"on-click": "foot -W 90x40 -a termfloat bash -c 'bluetuith --no-warning'",
-	"on-click-right": "bluetoothctl show|awk '/Powered:/{ print $2}' | grep 'no' && bluetoothctl power on || bluetoothctl power off"
-    },
-    "custom/swaync": {
-	"tooltip": false,
-	"format": "{icon}",
-	"format-icons": {
-	    "notification": "N !",
-	    "none": "N",
-	    "dnd-notification": "n !",
-	    "dnd-none": "n",
-	    "inhibited-notification": "N !",
-	    "inhibited-none": "N",
-	    "dnd-inhibited-notification": "n !",
-	    "dnd-inhibited-none": "n"
-	},
-	"return-type": "json",
-	"exec-if": "which swaync-client",
-	"exec": "swaync-client -swb",
-	"on-click": "swaync-client -t -sw",
-	"on-click-right": "swaync-client -d -sw",
-	"escape": true
-    },
-    "custom/kver": {
-	"interval": 600,
-	"exec": "kver.sh"
-    },
-    "custom/apkupdates": {
-	"interval": 300,
-	"exec": "printf upd:;doas apk update > /dev/null && apk list -u|wc -l"
-    },
-    "custom/media": {
-	"format": "{icon} {}",
-	"return-type": "json",
-	"max-length": 40,
-	"format-icons": {
-	    "spotify": "",
-	    "default": "🎜"
-	},
-	"escape": true,
-	"exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
-	// "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
     }
 }
-
