@@ -2,27 +2,27 @@
 
 set -ouex pipefail
 
-# add necessary system packages
-# add fedora-repos-ostree to enable rebasing back to silverblue
-# remove firefox - use from flathub
+# fedora-repos-ostree: enable rebasing back to fedora official branches
 COMMON_PKGS="tailscale gvfs-nfs syncthing fedora-repos-ostree"
-SILVERBLUE_PKGS="gnome-tweaks"
-SWAY_PKGS="j4-dmenu-desktop bemenu rbw vim-default-editor wlsunset kanshi mpv ffmpeg yt-dlp"
 
-dnf5 install -y $COMMON_PKGS --allowerasing
+SILVERBLUE_PKGS="gnome-tweaks"
 if rpm -q gnome-shell && [ -n "$SILVERBLUE_PKGS" ]; then
-  dnf5 install -y $SILVERBLUE_PKGS --allowerasing
+  dnf5 install -y $COMMON_PKGS $SILVERBLUE_PKGS --allowerasing
 fi
+
+SWAY_PKGS="j4-dmenu-desktop bemenu rbw vim-default-editor wlsunset kanshi mpv ffmpeg yt-dlp"
 if rpm -q sway && [ -n "$SWAY_PKGS" ]; then
-  dnf5 install -y $SWAY_PKGS --allowerasing
   sed -e 's/default.jxl/default-dark.jxl/' -i /usr/share/sddm/themes/03-sway-fedora/theme.conf
   cp -r /ctx/sway-etc/* /etc/
-  cp -r /ctx/bin/* /usr/local/bin/
+  cp -r /ctx/bin/* /usr/bin/
+  dnf5 install -y $COMMON_PKGS $SWAY_PKGS --allowerasing
 fi
 
+# remove firefox; flatpak preferred
 if rpm -q firefox; then
   dnf5 remove -y firefox
 fi
+
 dnf5 clean all
 
 # enable tailscale and auto updates
