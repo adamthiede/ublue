@@ -4,7 +4,7 @@ default_border pixel 1
 smart_borders no_gaps
 default_floating_border normal
 
-font pango:Monospace 9
+font pango:Sans 9
 # border, background, text, indicator, child (window) border
 client.focused          #999999 #202020 #FFFFFF #FFFFFF   #999999
 client.focused_inactive #333333 #404040 #AAAAAA #484E50   #5F676A
