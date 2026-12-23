@@ -14,6 +14,8 @@ sudo rpm-ostree rebase ostree-unverified-registry:ghcr.io/adamthiede/ublue:sway
 sudo rpm-ostree rebase ostree-image-signed:docker://ghcr.io/adamthiede/ublue:sway
 ```
 
+These are also [mirrored on docker.io](https://hub.docker.com/r/adamthiede/ublue), so in the above replace `ghcr.io` with `docker.io` in case one isn't working.
+
 Return to "regular" silverblue: pick whatever the latest release is on https://fedoraproject.org/
 
 ```
