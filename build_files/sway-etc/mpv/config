@@ -1,0 +1,11 @@
+ytdl-format=bv*[vcodec^=avc1][height<=?720][fps<=?30]+ba/best
+hwdec=auto-safe
+audio-display=no
+
+screenshot-format=png
+screenshot-dir="~/Pictures/mpv"
+screenshot-template="%F-%p-%n"
+
+clipboard-backends-clr
+
+include="~/.config/mpv/extraconf"
