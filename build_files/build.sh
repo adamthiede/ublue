@@ -10,7 +10,7 @@ if rpm -q gnome-shell && [ -n "$SILVERBLUE_PKGS" ]; then
   dnf5 install -y $COMMON_PKGS $SILVERBLUE_PKGS --allowerasing
 fi
 
-SWAY_PKGS="j4-dmenu-desktop bemenu rbw vim-default-editor wlsunset kanshi mpv ffmpeg yt-dlp"
+SWAY_PKGS="j4-dmenu-desktop bemenu rbw vim-default-editor wlsunset kanshi mpv ffmpeg yt-dlp adw-gtk3"
 if rpm -q sway && [ -n "$SWAY_PKGS" ]; then
   sed -e 's/default.jxl/default-dark.jxl/' -i /usr/share/sddm/themes/03-sway-fedora/theme.conf
   cp -r /ctx/sway-etc/* /etc/

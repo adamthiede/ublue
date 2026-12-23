@@ -3,8 +3,8 @@
 #export $(cat /proc/$(pgrep -u ${USER} ^phosh$)/environ |grep DBUS_SESSION_BUS_ADDRESS)
 #export DBUS_SESSION_BUS_ADDRESS="$(cat /dev/shm/user/${UID}/dbus.bus)"
 
-lt="Adwaita"
-dt="Adwaita-dark"
+lt="adw-gtk3"
+dt="adw-gtk3-dark"
 
 curtheme=$(gsettings get org.gnome.desktop.interface gtk-theme)
 scheme=$(gsettings get org.gnome.desktop.interface color-scheme)
