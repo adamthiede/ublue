@@ -18,6 +18,7 @@ if rpm -q sway && [ -n "$SWAY_PKGS" ]; then
   dnf5 install -y https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
   dnf5 swap -y ffmpeg-free ffmpeg --allowerasing
   dnf5 install -y intel-media-driver $COMMON_PKGS $SWAY_PKGS --allowerasing
+  git clone --depth=1 https://gitlab.nura.eco/nura/coldbrew /usr/share/coldbrew && ln -s /usr/share/coldbrew/coldbrew /usr/bin/coldbrew
 fi
 
 # remove firefox; flatpak preferred
