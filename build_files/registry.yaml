@@ -1,3 +1,5 @@
 docker:
   ghcr.io/adamthiede/ublue:
     use-sigstore-attachments: true
+  docker.io/adamthiede/ublue:
+    use-sigstore-attachments: true
