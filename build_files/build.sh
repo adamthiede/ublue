@@ -47,7 +47,6 @@ cp /ctx/firefox-policies.json /etc/firefox/policies/policies.json
 #glib-compile-schemas /usr/share/glib-2.0/schemas/
 
 # install custom systemd services
-cp /ctx/*.service /usr/lib/systemd/system/
-cp /ctx/*.timer /usr/lib/systemd/system/
+cp /ctx/systemd/* /usr/lib/systemd/system/
 systemctl enable update-flatpaks.timer
 systemctl enable firefox-policies.timer
