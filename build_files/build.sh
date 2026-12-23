@@ -38,15 +38,15 @@ systemctl enable tailscaled.service
 systemctl enable rpm-ostreed-automatic.timer
 
 # test and install browser policies.
-# brave flatpak can see /etc, but firefox needs extra service to copy to /var from /etc
+# brave flatpak can see /etc, but firefox flatpak reads from /var/lib/flatpak extension path
 jq . /ctx/brave-policy.json
 jq . /ctx/firefox-policies.json
 mkdir -p /etc/brave/policies/managed/
 cp /ctx/brave-policy.json /etc/brave/policies/managed/policy.json
 mkdir -p /etc/firefox/policies/
 cp /ctx/firefox-policies.json /etc/firefox/policies/policies.json
+cp /ctx/firefox-flatpak-policies.conf /usr/lib/tmpfiles.d/
 
 # install custom systemd services
 cp /ctx/systemd/* /usr/lib/systemd/system/
 systemctl enable update-flatpaks.timer
-systemctl enable firefox-policies.timer
