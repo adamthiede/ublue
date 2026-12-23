@@ -19,6 +19,8 @@ if rpm -q sway && [ -n "$SWAY_PKGS" ]; then
   dnf5 swap -y ffmpeg-free ffmpeg --allowerasing
   dnf5 install -y intel-media-driver $COMMON_PKGS $SWAY_PKGS --allowerasing --setopt install_weak_deps=False
   git clone --depth=1 https://gitlab.nura.eco/nura/coldbrew /usr/share/coldbrew && ln -s /usr/share/coldbrew/coldbrew /usr/bin/coldbrew
+  cp /ctx/99_customimage.gschema.override /usr/share/glib-2.0/schemas/
+  glib-compile-schemas /usr/share/glib-2.0/schemas/
 fi
 
 # remove firefox; flatpak preferred
@@ -41,10 +43,6 @@ mkdir -p /etc/brave/policies/managed/
 cp /ctx/brave-policy.json /etc/brave/policies/managed/policy.json
 mkdir -p /etc/firefox/policies/
 cp /ctx/firefox-policies.json /etc/firefox/policies/policies.json
-
-# add personal gschema override, disabled for now
-#cp /ctx/99_customimage.gschema.override /usr/share/glib-2.0/schemas/
-#glib-compile-schemas /usr/share/glib-2.0/schemas/
 
 # install custom systemd services
 cp /ctx/systemd/* /usr/lib/systemd/system/
