@@ -31,6 +31,7 @@
 			],
 			"Default": "DuckDuckGo NoAI"
 		},
+		"NewTabPage": false,
 		"FirefoxHome": {
 			"Search": false,
 			"TopSites": false,
