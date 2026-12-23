@@ -197,8 +197,8 @@ bindsym $mod+Shift+e mode $mode_system
 #AUTOSTART
 exec /usr/libexec/lxqt-policykit-agent
 exec dbus-update-activation-environment --all
-exec autotiling
 exec dunst
+exec wlsunset -l 39.6 -L -95.1 -t 3500 -T 6000
 
 #BINDINGS
 bindsym $mod+Return exec $term
