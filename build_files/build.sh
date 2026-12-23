@@ -19,6 +19,8 @@ if rpm -q sway && [ -n "$SWAY_PKGS" ]; then
   dnf5 swap -y ffmpeg-free ffmpeg --allowerasing
   dnf5 install -y intel-media-driver $COMMON_PKGS $SWAY_PKGS --allowerasing --setopt install_weak_deps=False
   git clone --depth=1 https://gitlab.nura.eco/nura/coldbrew /usr/share/coldbrew && ln -s /usr/share/coldbrew/coldbrew /usr/bin/coldbrew
+  mkdir -p /usr/share/misc && cp /ctx/flatpak-overrides-global /usr/share/misc/
+  cp /ctx/flatpak-overrides.conf /usr/lib/tmpfiles.d/
   cp /ctx/99_customimage.gschema.override /usr/share/glib-2.0/schemas/
   glib-compile-schemas /usr/share/glib-2.0/schemas/
 fi
