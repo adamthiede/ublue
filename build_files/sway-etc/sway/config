@@ -216,9 +216,9 @@ bindsym XF86Reload exec jackswitch -oneshot
 
 # Audio/media
 bindsym {
-	XF86AudioRaiseVolume exec volume-helper -i 5
-	XF86AudioLowerVolume exec volume-helper -d 5
-	XF86AudioMute exec volume-helper -m
+	XF86AudioRaiseVolume exec volume-helper.sh -i 5
+	XF86AudioLowerVolume exec volume-helper.sh -d 5
+	XF86AudioMute exec volume-helper.sh -m
 	XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
 	XF86AudioForward exec playerctl position +10
 	XF86AudioNext exec playerctl next || mpc prev
