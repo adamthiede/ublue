@@ -10,14 +10,14 @@ if rpm -q gnome-shell && [ -n "$SILVERBLUE_PKGS" ]; then
   dnf5 install -y $COMMON_PKGS $SILVERBLUE_PKGS --allowerasing
 fi
 
-SWAY_PKGS="j4-dmenu-desktop bemenu rbw vim-default-editor wlsunset kanshi mpv ffmpeg yt-dlp adw-gtk3-theme NetworkManager-tui fzf ripgrep xfce-polkit"
+SWAY_PKGS="j4-dmenu-desktop bemenu rbw vim-default-editor wlsunset kanshi mpv ffmpeg yt-dlp adw-gtk3-theme NetworkManager-tui fzf ripgrep xfce-polkit neovim"
 if rpm -q sway && [ -n "$SWAY_PKGS" ]; then
   sed -e 's/default.jxl/default-dark.jxl/' -i /usr/share/sddm/themes/03-sway-fedora/theme.conf
   cp -r /ctx/sway-etc/* /etc/
   cp -r /ctx/bin/* /usr/bin/
   dnf5 install -y https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
   dnf5 swap -y ffmpeg-free ffmpeg --allowerasing
-  dnf5 install -y intel-media-driver $COMMON_PKGS $SWAY_PKGS --allowerasing
+  dnf5 install -y intel-media-driver $COMMON_PKGS $SWAY_PKGS --allowerasing --setopt install_weak_deps=False
   git clone --depth=1 https://gitlab.nura.eco/nura/coldbrew /usr/share/coldbrew && ln -s /usr/share/coldbrew/coldbrew /usr/bin/coldbrew
 fi
 
