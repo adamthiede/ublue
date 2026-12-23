@@ -7,6 +7,13 @@ sudo rpm-ostree rebase ostree-unverified-registry:ghcr.io/adamthiede/ublue:lates
 sudo rpm-ostree rebase ostree-image-signed:docker://ghcr.io/adamthiede/ublue:latest
 ```
 
+or for the sway variant, that is basically all my personal configs bundled into an immutable layer:
+
+```
+sudo rpm-ostree rebase ostree-unverified-registry:ghcr.io/adamthiede/ublue:sway
+sudo rpm-ostree rebase ostree-image-signed:docker://ghcr.io/adamthiede/ublue:sway
+```
+
 Return to "regular" silverblue: pick whatever the latest release is on https://fedoraproject.org/
 
 ```
