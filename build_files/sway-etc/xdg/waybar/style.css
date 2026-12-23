@@ -112,11 +112,6 @@ button:hover {
 }
 
 #battery.critical:not(.charging) {
-	animation-name: blink;
-	animation-duration: 0.5s;
-	animation-timing-function: linear;
-	animation-iteration-count: infinite;
-	animation-direction: alternate;
 	box-shadow: inset 0 -3px #F53C3c;
 }
 
