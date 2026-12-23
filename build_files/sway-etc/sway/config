@@ -195,7 +195,7 @@ mode $mode_system {
 bindsym $mod+Shift+e mode $mode_system
 
 #AUTOSTART
-exec /usr/libexec/lxqt-policykit-agent
+exec /usr/libexec/xfce-polkit
 exec dbus-update-activation-environment --all
 exec blueman-applet
 exec dunst
