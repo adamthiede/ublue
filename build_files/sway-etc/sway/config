@@ -197,6 +197,7 @@ bindsym $mod+Shift+e mode $mode_system
 #AUTOSTART
 exec /usr/libexec/lxqt-policykit-agent
 exec dbus-update-activation-environment --all
+exec blueman-applet
 exec dunst
 exec wlsunset -l 39 -L -95 -t 3500 -T 6000
 
