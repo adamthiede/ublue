@@ -1,0 +1,7 @@
+profile dell-mobile {
+	output 'AU Optronics 0x463D Unknown' enable
+}
+profile dell-wide {
+	output 'AU Optronics 0x463D Unknown' disable
+	output 'Dell Inc. DELL U3425WE 3BPF3Z3' mode 3440x1440@100Hz
+}
