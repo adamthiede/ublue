@@ -11,6 +11,9 @@ function exitcode {
 if [ -f /usr/share/git-core/contrib/completion/git-prompt.sh ];then
 	source /usr/share/git-core/contrib/completion/git-prompt.sh
 	PS1='$(exitcode)\e[0m\h\e[0m [\w]$(__git_ps1 " %s")\e[0m\n\$ '
+elif [ -f /usr/share/git-core/git-prompt.sh ];then
+	source /usr/share/git-core/git-prompt.sh
+	PS1='$(exitcode)\e[0m\h\e[0m [\w]$(__git_ps1 " %s")\e[0m\n\$ '
 else
 	PS1='$(exitcode)\e[0m\h\e[0m [\w]\e[0m\n\$ '
 fi
