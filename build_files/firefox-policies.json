@@ -32,6 +32,10 @@
 			"Default": "DuckDuckGo NoAI"
 		},
 		"NewTabPage": false,
+		"Homepage": {
+			"URL": "about:blank",
+			"StartPage": "previous-session"
+		},
 		"FirefoxHome": {
 			"Search": false,
 			"TopSites": false,
