@@ -47,6 +47,9 @@ mkdir -p /etc/firefox/policies/
 cp /ctx/firefox-policies.json /etc/firefox/policies/policies.json
 cp /ctx/firefox-flatpak-policies.conf /usr/lib/tmpfiles.d/
 
+# ssh
+cp /ctx/sshd_secure.conf /etc/ssh/sshd_config.d/
+
 # install custom systemd services
 cp /ctx/systemd/* /usr/lib/systemd/system/
 systemctl enable update-flatpaks.timer
