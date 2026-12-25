@@ -25,3 +25,6 @@ dynamic-workspaces=false
 
 [org.gnome.desktop.wm.preferences]
 num-workspaces=4
+
+[org.blueman.general]
+symbolic-status-icons=true
