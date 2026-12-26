@@ -33,7 +33,6 @@ fi
 
 # remove firefox; flatpak preferred
 dnfrm firefox
-dnfrm ModemManager
 dnfrm opensc
 
 dnf5 clean all
