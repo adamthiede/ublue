@@ -2,6 +2,12 @@
 
 set -ouex pipefail
 
+dnfrm () {
+	if rpm -q $1 ; then
+		dnf5 remove -y $1
+	fi
+}
+
 # fedora-repos-ostree: enable rebasing back to fedora official branches
 COMMON_PKGS="tailscale gvfs-nfs syncthing fedora-repos-ostree"
 
@@ -26,9 +32,9 @@ if rpm -q sway && [ -n "$SWAY_PKGS" ]; then
 fi
 
 # remove firefox; flatpak preferred
-if rpm -q firefox; then
-  dnf5 remove -y firefox
-fi
+dnfrm firefox
+dnfrm ModemManager
+dnfrm opensc
 
 dnf5 clean all
 
