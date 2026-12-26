@@ -160,29 +160,29 @@ jobs:
             BASE_IMAGE=${{ matrix.base_image }}
           oci: false
 
-      - name: Rechunk image with Chunkah
-        env:
-          IMAGE_TAG: ${{ matrix.tag }}
-          IMAGE_TAGS: ${{ steps.metadata.outputs.tags }}
-        run: |
-          set -euo pipefail
-          IMAGE_REF="${IMAGE_NAME}:${IMAGE_TAG}"
-          CHUNKAH_CONFIG_STR="$(podman inspect "$IMAGE_REF")"
-          buildah build \
-            --skip-unused-stages=false \
-            --volume "$PWD:/run/src" \
-            --from "$IMAGE_REF" \
-            --build-arg "CHUNKAH_CONFIG_STR=${CHUNKAH_CONFIG_STR}" \
-            --build-arg "CHUNKAH=quay.io/coreos/chunkah:v0.7.1" \
-            --build-arg 'CHUNKAH_ARGS=--prune /sysroot/ --max-layers 128 --label ostree.commit- --label ostree.final-diffid-' \
-            --tag "$IMAGE_REF" \
-            https://github.com/coreos/chunkah/releases/download/v0.7.1/Containerfile.splitter
-          read -r -a tags <<< "$IMAGE_TAGS"
-          for tag in "${tags[@]}"; do
-            if [ "$tag" != "$IMAGE_TAG" ]; then
-              buildah tag "$IMAGE_REF" "${IMAGE_NAME}:${tag}"
-            fi
-          done
+      # Rechunk is a script that we use on Universal Blue to make sure there isnt a single huge layer when your image gets published.
+      # This does not make your image faster to download, just provides better resumability and fixes a few errors.
+      # Documentation for Rechunk is provided on their github repository at https://github.com/hhd-dev/rechunk
+      # You can enable it by uncommenting the following lines:
+      # - name: Run Rechunker
+      #   id: rechunk
+      #   uses: ublue-os/legacy-rechunk@a925083d9af7cb04b3e2a6e8c01bfa495f38b710 # v1.0.0
+      #   with:
+      #     rechunk: 'ghcr.io/ublue-os/legacy-rechunk:v1.0.0-x86_64'
+      #     ref: "localhost/${{ env.IMAGE_NAME }}:${{ env.DEFAULT_TAG }}"
+      #     prev-ref: "${{ env.IMAGE_REGISTRY }}/${{ env.IMAGE_NAME }}:${{ env.DEFAULT_TAG }}"
+      #     skip_compression: true
+      #     version: ${{ env.CENTOS_VERSION }}
+      #     labels: ${{ steps.metadata.outputs.labels }} # Rechunk strips out all the labels during build, this needs to be reapplied here with newline separator
+
+      # This is necessary so that the podman socket can find the rechunked image on its storage
+      # - name: Load in podman and tag
+      #   run: |
+      #     IMAGE=$(podman pull ${{ steps.rechunk.outputs.ref }})
+      #     sudo rm -rf ${{ steps.rechunk.outputs.output }}
+      #     for tag in ${{ steps.metadata.outputs.tags }}; do
+      #       podman tag $IMAGE ${{ env.IMAGE_NAME }}:$tag
+      #     done
 
       - name: Push To GHCR
         uses: redhat-actions/push-to-registry@8574edeb4472e7345a0730cd12948183718000d3 # v3.0.1
