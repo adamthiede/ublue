@@ -4,7 +4,7 @@
     //"height": 18, // Waybar height (to be removed for auto height)
     // "width": 1280, // Waybar width
     "spacing": 4,
-    "modules-left": ["sway/workspaces", "sway/mode", "sway/scratchpad"],
+    "modules-left": ["sway/workspaces", "sway/mode", "sway/scratchpad", "custom/kver"],
     "modules-center": [],
     "modules-right": ["tray", "power-profiles-daemon", "idle_inhibitor", "pulseaudio", "network", "battery#bat0", "clock"],
     "sway/workspaces": {
@@ -54,6 +54,10 @@
     "tray": {
 	// "icon-size": 21,
 	"spacing": 10
+    },
+    "custom/kver": {
+	"interval": 600,
+	"exec": "kver.sh"
     },
     "clock": {
 	"tooltip-format": "<big>{:%Y-%m-%d %H:%M %j}</big>\n<tt>{calendar}</tt>",
